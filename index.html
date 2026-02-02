@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>AST VIP SHUVO - Premium Panel</title>
+    <style>
+        body { margin: 0; background: #000; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow: hidden; height: 100vh; }
+        iframe { width: 100%; height: 100%; border: none; }
+        .draggable { position: absolute; z-index: 99; touch-action: none; }
+        
+        #logo { 
+            width: 50px; height: 50px; border-radius: 50%; 
+            background: #1a1f2e url('https://image2url.com/r2/default/images/1768720178177-d1091c7f-2949-4ce2-8bcb-c43e7b29370d.png') center/cover; 
+            top: 10px; left: 10px; 
+            border: 2px solid transparent;
+            animation: premium-glow 3s linear infinite; 
+            cursor: pointer; 
+        }
+        
+        @keyframes premium-glow {
+            0% { border-color: #ff0000; box-shadow: 0 0 15px rgba(255, 0, 0, 0.7); }
+            25% { border-color: #ffff00; box-shadow: 0 0 15px rgba(255, 255, 0, 0.7); }
+            50% { border-color: #00ff00; box-shadow: 0 0 15px rgba(0, 255, 0, 0.7); }
+            75% { border-color: #00ffff; box-shadow: 0 0 15px rgba(0, 255, 255, 0.7); }
+            100% { border-color: #ff00ff; box-shadow: 0 0 15px rgba(255, 0, 255, 0.7); }
+        }
+
+        .card, #panel { 
+            background: rgba(10, 10, 20, 0.95); 
+            border-radius: 20px; 
+            padding: 15px; 
+            width: 200px; 
+            color: #fff; 
+            text-align: center; 
+            border: 2px solid transparent;
+            animation: premium-glow 4s linear infinite;
+            backdrop-filter: blur(10px);
+        }
+
+        #login1 { top: 30%; left: 50%; transform: translate(-50%,-50%); }
+        #login2 { top: 65%; left: 50%; transform: translate(-50%,-50%); }
+        #panel { top: 50%; left: 50%; transform: translate(-50%,-50%); width: 230px; }
+
+        .p-img { width: 50px; height: 50px; border-radius: 50%; border: 2px solid #fff; margin: 0 auto 10px; overflow: hidden; }
+        input { width: 85%; padding: 8px; margin-bottom: 10px; background: #1a1a2e; border: 1px solid #444; color: #fff; border-radius: 8px; text-align: center; font-size: 13px; outline: none; }
+        
+        .btn { 
+            background: linear-gradient(45deg, #8a2be2, #4b0082); 
+            color: #fff; border: none; padding: 10px; width: 100%; 
+            border-radius: 10px; font-weight: bold; cursor: pointer; 
+            font-size: 11px; transition: 0.3s; 
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .btn:hover { transform: scale(1.05); filter: brightness(1.2); }
+
+        #signal-container { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 5px; }
+        #signal { font-size: 20px; font-weight: 800; color: #fff; text-transform: uppercase; }
+        #dot { width: 14px; height: 14px; border-radius: 50%; background: #555; transition: 0.3s; }
+        
+        .hidden { display: none !important; }
+        .row { display: flex; gap: 8px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<iframe src="https://hgnice1.com/#/register?invitationCode=546521067725"></iframe>
+<div id="logo" class="draggable"></div>
+
+<div id="login1" class="card draggable">
+    <div class="p-img"><img src="https://image2url.com/r2/default/images/1768720178177-d1091c7f-2949-4ce2-8bcb-c43e7b29370d.png" width="50"></div>
+    <div style="font-size:14px; font-weight:bold; margin-bottom:10px; color:#00d2ff;">AST VIP 30S</div>
+    <input type="password" id="key1" placeholder="Enter Key">
+    <button class="btn" onclick="auth(30)">UNLOCK PANEL</button>
+</div>
+
+<div id="login2" class="card draggable">
+    <div class="p-img"><img src="https://image2url.com/r2/default/images/1768720178177-d1091c7f-2949-4ce2-8bcb-c43e7b29370d.png" width="50"></div>
+    <div style="font-size:14px; font-weight:bold; margin-bottom:10px; color:#ff00ff;">AST VIP 1M</div>
+    <input type="password" id="key2" placeholder="Enter Key">
+    <button class="btn" onclick="auth(60)">UNLOCK PANEL</button>
+</div>
+
+<div id="panel" class="draggable hidden">
+    <div id="clock" style="font-size:10px; color:#aaa; margin-bottom: 8px;">00:00:00</div>
+    <img src="https://image2url.com/r2/default/images/1768720178177-d1091c7f-2949-4ce2-8bcb-c43e7b29370d.png" style="width:55px; height:55px; border-radius:50%; border:2px solid #555; margin-bottom:10px;">
+
+    <div style="background:rgba(20,25,40,0.8); padding:15px; border-radius:15px; margin-bottom:10px; border:1px solid #333;">
+        <div id="signal-container">
+            <span id="signal">WAIT</span>
+            <div id="dot"></div>
+        </div>
+        <div id="nums" style="font-size:24px; font-weight:bold; letter-spacing:5px; color:#fff;">-- --</div>
+        <div id="timer" style="color:#00d2ff; font-weight:bold; font-size:16px; margin-top:5px;">--s</div>
+    </div>
+    
+    <div class="row">
+        <button class="btn" style="background:#444; flex:1;" onclick="$('panel').classList.add('hidden')">HIDE</button>
+        <button class="btn" style="background:#0088cc; flex:1.5;" onclick="window.open('https://t.me/Ast_team_leader')">SUPPORT</button>
+    </div>
+</div>
+
+<script>
+    const $ = i => document.getElementById(i);
+    const data = ["BIG 5 6", "BIG 5 7", "BIG 5 8", "BIG 5 9", "BIG 6 5", "BIG 6 7", "BIG 6 8", "BIG 6 9",
+        "BIG 7 5", "BIG 7 6", "BIG 7 8", "BIG 7 9", "BIG 8 5", "BIG 8 6", "BIG 8 7", "BIG 8 9", "BIG 9 5", "BIG 9 6", "BIG 9 7", "BIG 9 8",
+        "SMALL 0 2", "SMALL 0 1", "SMALL 0 3", "SMALL 0 4", "SMALL 1 0", "SMALL 1 2", "SMALL 1 3", "SMALL 1 4",
+        "SMALL 2 0", "SMALL 2 1", "SMALL 2 3", "SMALL 2 4", "SMALL 3 0", "SMALL 3 1", "SMALL 3 2", "SMALL 3 4",
+        "SMALL 4 0", "SMALL 4 1", "SMALL 4 2", "SMALL 4 3"];
+    
+    let logged = false;
+
+    function auth(m) {
+        let k = m === 30 ? $('key1').value : $('key2').value;
+        if(k === "AST@@") {
+            logged = true; 
+            $('login1').classList.add('hidden'); 
+            $('login2').classList.add('hidden');
+            $('panel').classList.remove('hidden'); 
+            start(m);
+        } else {
+            // আপনার দেওয়া নতুন অংশ এখানে যুক্ত করা হয়েছে
+            alert("Wrong Key! Contact Admin for VIP Access.");
+            window.location.href = "https://t.me/Ast_team_leader";
+        }
+    }
+
+    function updateSignal() {
+        const signalEl = $('signal');
+        const numsEl = $('nums');
+        const dotEl = $('dot');
+        
+        if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+
+        signalEl.style.opacity = "0";
+        dotEl.style.opacity = "0";
+
+        setTimeout(() => {
+            let r = data[Math.floor(Math.random() * data.length)].split(' ');
+            let type = r[0]; 
+            signalEl.innerText = type; 
+            numsEl.innerText = r[1] + ' ' + r[2];
+            
+            const colors = ['#00ff00', '#ff0000'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            dotEl.style.backgroundColor = randomColor;
+            dotEl.style.boxShadow = `0 0 15px ${randomColor}`;
+            
+            signalEl.style.opacity = "1";
+            dotEl.style.opacity = "1";
+        }, 300);
+    }
+
+    function start(m) {
+        setInterval(() => {
+            let d = new Date(), s = d.getSeconds();
+            $('clock').innerText = d.toLocaleTimeString();
+            let remaining = (m - (s % m));
+            $('timer').innerText = remaining + "s";
+            if(remaining === m || $('signal').innerText === "WAIT") updateSignal();
+        }, 1000);
+    }
+
+    function drag(el) {
+        let px=0, py=0;
+        el.onmousedown = el.ontouchstart = e => {
+            if(e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
+            let ev = e.touches ? e.touches[0] : e;
+            px = ev.clientX; py = ev.clientY;
+            document.onmousemove = document.ontouchmove = e => {
+                let ev = e.touches ? e.touches[0] : e;
+                el.style.top = (el.offsetTop - (py - ev.clientY)) + "px";
+                el.style.left = (el.offsetLeft - (px - ev.clientX)) + "px";
+                px = ev.clientX; py = ev.clientY; el.style.transform = "none";
+            };
+            document.onmouseup = document.ontouchend = () => document.onmousemove = document.ontouchmove = null;
+        };
+    }
+
+    drag($('login1')); drag($('login2')); drag($('panel')); drag($('logo'));
+    $('logo').onclick = () => { if(logged) $('panel').classList.toggle('hidden'); };
+</script>
+</body>
+</html>
